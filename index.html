@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Foodie Delight | Authentic Madurai Delivery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+darkMode: "class",
+theme: {
+extend: {
+colors: {
+"primary": "#800000",
+"gold": "#D4AF37",
+"swiggy-orange": "#fc8019",
+"background-light": "#ffffff",
+"footer-dark": "#0f172a",
+},
+fontFamily: {
+"display": ["Be Vietnam Pro", "sans-serif"]
+},
+borderRadius: {
+"DEFAULT": "0.5rem", 
+"lg": "1rem", 
+"xl": "1.5rem", 
+"full": "9999px"
+},
+},
+},
+}
+</script>
+<style type="text/tailwindcss">
+.material-symbols-outlined {
+font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+body {
+font-family: "Be Vietnam Pro", sans-serif;
+background-color: #ffffff;
+}
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+.swiggy-shadow {
+box-shadow: 0 15px 40px -20px rgba(40, 44, 63, 0.15);
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+animation: fadeIn 0.8s ease-out;
+}
+/* Smooth transitions for food card availability changes */
+.bg-white.rounded-xl {
+transition: opacity 0.5s ease-in-out, transform 0.3s ease;
+}
+.bg-white.rounded-xl img {
+transition: filter 0.5s ease-in-out;
+}
+.bg-white.rounded-xl button {
+transition: all 0.3s ease;
+}
+</style>
+</head>
+<body class="bg-white text-[#282c3f]">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+
+<!-- Header -->
+<header class="bg-white sticky top-0 z-50 swiggy-shadow">
+<!-- Top Bar -->
+<div class="bg-primary text-white py-3">
+<div class="max-w-[1400px] mx-auto px-6 md:px-8 flex items-center justify-between text-sm md:text-base">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">call</span>
+<span>+91 452 234 5678</span>
+</div>
+<div class="hidden md:flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span id="topBarTime">Open Now - Serving Dinner</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<a href="orders.html" class="hover:text-gold transition-colors">My Orders</a>
+<a href="admin.html" class="hover:text-gold transition-colors">Admin Login</a>
+</div>
+</div>
+</div>
+
+<!-- Main Header -->
+<div class="max-w-[1400px] mx-auto px-6 md:px-8 py-6">
+<div class="flex items-center justify-between">
+<!-- Left: Logo & Location -->
+<div class="flex items-center gap-8">
+<!-- Logo -->
+<a href="index.html" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+<div class="size-12 text-primary flex-shrink-0">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z" fill="currentColor"></path>
+</svg>
+</div>
+<div>
+<h1 class="text-primary text-xl font-black uppercase tracking-tight leading-none">Foodie Delight</h1>
+<p class="text-xs text-gray-500 font-medium">Authentic Madurai Flavors</p>
+</div>
+</a>
+
+<!-- Location Selector -->
+<div class="hidden lg:flex items-center gap-3 pl-8 border-l-2 border-gray-200 cursor-pointer hover:bg-gray-50 px-4 py-2 rounded-lg transition-colors group">
+<span class="material-symbols-outlined text-primary text-2xl">location_on</span>
+<div>
+<p class="text-xs text-gray-500 font-medium">Deliver to</p>
+<div class="flex items-center gap-2">
+<span class="font-bold text-sm text-gray-800">Madurai</span>
+<span class="material-symbols-outlined text-sm text-primary group-hover:rotate-180 transition-transform">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Right: Navigation -->
+<nav class="flex items-center gap-3">
+<!-- Search -->
+<a class="hidden lg:flex items-center gap-2 px-4 py-2.5 hover:bg-gray-50 rounded-lg transition-colors font-medium text-gray-700 hover:text-primary" href="#" onclick="scrollToHeroSearch(); return false;">
+<span class="material-symbols-outlined text-xl">search</span>
+<span class="text-sm">Search</span>
+</a>
+
+<!-- Menu -->
+<a class="hidden lg:flex items-center gap-2 px-4 py-2.5 hover:bg-gray-50 rounded-lg transition-colors font-medium text-gray-700 hover:text-primary" href="menu.html">
+<span class="material-symbols-outlined text-xl">restaurant_menu</span>
+<span class="text-sm">Menu</span>
+</a>
+
+<!-- About -->
+<a class="hidden lg:flex items-center gap-2 px-4 py-2.5 hover:bg-gray-50 rounded-lg transition-colors font-medium text-gray-700 hover:text-primary" href="about.html">
+<span class="material-symbols-outlined text-xl">info</span>
+<span class="text-sm">About</span>
+</a>
+
+<!-- Sign In / Profile -->
+<div id="authSection" class="hidden md:flex">
+<a id="signInBtn" class="flex items-center gap-2 px-4 py-2.5 hover:bg-gray-50 rounded-lg transition-colors font-medium text-gray-700 hover:text-primary" href="auth.html">
+<span class="material-symbols-outlined text-xl">person</span>
+<span class="text-sm">Sign In</span>
+</a>
+<div id="profileDropdown" class="hidden relative">
+<button onclick="toggleProfileMenu()" class="flex items-center gap-2 px-4 py-2.5 hover:bg-gray-50 rounded-lg transition-colors font-medium text-gray-700 hover:text-primary">
+<span class="material-symbols-outlined text-xl">person</span>
+<span class="text-sm" id="userName">Profile</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<div id="profileMenu" class="hidden absolute right-0 top-full mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-200 py-2 z-50">
+<div class="px-4 py-3 border-b border-gray-100">
+<p class="font-bold text-gray-900" id="profileName">User</p>
+<p class="text-xs text-gray-500" id="profileEmail">email@example.com</p>
+</div>
+<a href="profile.html" class="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 transition-colors text-gray-700">
+<span class="material-symbols-outlined text-xl">account_circle</span>
+<span class="text-sm font-medium">My Profile</span>
+</a>
+<a href="orders.html" class="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 transition-colors text-gray-700">
+<span class="material-symbols-outlined text-xl">receipt_long</span>
+<span class="text-sm font-medium">My Orders</span>
+</a>
+<button onclick="handleLogout()" class="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 transition-colors text-red-600 border-t border-gray-100 mt-1">
+<span class="material-symbols-outlined text-xl">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- Cart -->
+<a class="flex items-center gap-2 px-5 py-2.5 bg-primary text-white hover:bg-primary/90 rounded-lg transition-all font-bold relative shadow-md hover:shadow-lg" href="cart.html">
+<span class="material-symbols-outlined text-xl">shopping_cart</span>
+<span class="text-sm hidden sm:inline">Cart</span>
+<span id="cartCount" class="absolute -top-2 -right-2 bg-gold text-white text-xs min-w-[24px] h-6 px-1.5 rounded-full flex items-center justify-center font-bold shadow-lg hidden">0</span>
+</a>
+
+<!-- Mobile Menu -->
+<button class="lg:hidden flex items-center justify-center size-10 hover:bg-gray-50 rounded-lg transition-colors ml-2">
+<span class="material-symbols-outlined text-primary text-2xl">menu</span>
+</button>
+</nav>
+</div>
+</div>
+
+<!-- Quick Links Bar -->
+<div class="border-t border-gray-100">
+<div class="max-w-[1400px] mx-auto px-6 md:px-8">
+<div class="flex items-center gap-2 py-4 overflow-x-auto no-scrollbar">
+<a href="menu.html?category=breakfast" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors whitespace-nowrap">Breakfast</a>
+<a href="menu.html?category=lunch" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors whitespace-nowrap">Lunch</a>
+<a href="menu.html?category=evening" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors whitespace-nowrap">Evening Snacks</a>
+<a href="menu.html?category=dinner" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors whitespace-nowrap">Dinner</a>
+<div class="w-px h-6 bg-gray-300 mx-2"></div>
+<a href="menu.html?type=veg" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors whitespace-nowrap">Pure Veg</a>
+<a href="menu.html?type=non-veg" class="px-4 py-2 text-sm font-medium text-gray-600 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors whitespace-nowrap">Non-Veg</a>
+</div>
+</div>
+</div>
+</header>
+
+<!-- Hero Section -->
+<section class="relative w-full h-[550px] md:h-[600px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center opacity-40" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDCb_Moz5JxRNPvKoKPfTsm30oDZT6-NHkTUImBdVokzI8x-dp9XYS1hvrmfCFzdlpJkq66QJJOGwdfIOvYn_L0Tr3fhcgRGkRkC0sjgDvxAvUM6tmcZZsCGIlXafuO9oGf8BVDH_3iFepcxB28ItBQn0wjcZD67IqEYmVDSl7bcaEMICpb_JvMhJ6MAhlry9A7gT2WYq91mbiyjOHohdXj-eTodLmiSmxnA7DmKVnuy4heUj5U8nHAAvvuOenSRmlHMudEdTEf0tM");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="relative z-10 h-full flex flex-col items-center justify-center text-center px-4 max-w-4xl mx-auto">
+<p class="text-gold font-bold uppercase tracking-[0.3em] text-xs mb-4 animate-pulse">Madurai's Culinary Heart</p>
+<h1 class="text-white text-5xl md:text-7xl font-black mb-4 leading-tight">Foodie Delight</h1>
+<p class="text-white/90 text-xl md:text-2xl font-medium mb-10">What's cooking in Madurai right now?</p>
+<div class="w-full max-w-2xl relative">
+<div class="absolute inset-y-0 left-6 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-gray-400 text-2xl">search</span>
+</div>
+<input 
+id="heroSearch"
+class="w-full h-16 pl-16 pr-36 rounded-full border-none bg-white text-lg focus:ring-4 focus:ring-gold/30 shadow-2xl transition-all text-gray-900 placeholder:text-gray-400" 
+placeholder="Search for Bun Parotta, Kari Dosai or Jigarthanda..." 
+type="text"
+onkeypress="if(event.key === 'Enter') handleHeroSearch()"
+/>
+<button 
+onclick="handleHeroSearch()" 
+class="absolute inset-y-2 right-2 px-8 bg-primary text-white font-bold rounded-full hover:bg-primary/90 transition-all shadow-lg">
+Find Food
+</button>
+</div>
+<div class="mt-8 flex items-center gap-2 text-white/80">
+<span class="material-symbols-outlined text-gold text-xl">schedule</span>
+<span id="heroTimeMessage" class="text-sm font-medium">Serving Dinner until 11 PM</span>
+</div>
+</div>
+</section>
+
+<main class="flex-1 w-full">
+
+<!-- Signature Specials Section -->
+<section class="relative py-12 md:py-16 overflow-hidden bg-white">
+<div class="relative max-w-[1400px] mx-auto px-6 md:px-8">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+<div class="max-w-2xl">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/5 rounded-full mb-4">
+<svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+<path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+</svg>
+<span class="text-primary text-xs font-bold uppercase tracking-wider featured-time-badge">Our Best Dishes</span>
+</div>
+<h2 class="text-3xl md:text-4xl font-black tracking-tight mb-3 text-gray-900 leading-tight featured-section-title">
+Foodie Delight Signature Specials
+</h2>
+<p class="text-gray-600 text-base leading-relaxed">
+Handcrafted specialties from Madurai's finest kitchen, prepared fresh daily
+</p>
+</div>
+<div class="flex items-center gap-3">
+<button onclick="window.location.href='menu.html'" class="px-6 py-2.5 bg-primary text-white rounded-xl text-sm font-bold hover:bg-primary/90 transition-all shadow-md hover:shadow-lg">
+View Full Menu →
+</button>
+</div>
+</div>
+
+<!-- Signature Specials Grid (8 items) -->
+<div id="signatureSpecialsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Cards will be dynamically loaded -->
+</div>
+</div>
+</section>
+
+<!-- Best Offers Section - Enhanced -->
+<section class="relative py-12 md:py-14 bg-gradient-to-b from-white to-gray-50">
+<div class="max-w-[1400px] mx-auto px-6 md:px-8">
+<div class="mb-6">
+<h2 class="text-2xl md:text-3xl font-black tracking-tight mb-2">Best Offers for You</h2>
+<p class="text-gray-600 text-base">Save more on every order with exclusive deals</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Offer 1 -->
+<div class="group bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-5 border-2 border-orange-200 hover:border-orange-300 hover:shadow-xl transition-all cursor-pointer relative overflow-hidden" onclick="window.location.href='menu.html'">
+<div class="absolute top-0 right-0 w-24 h-24 bg-orange-200/30 rounded-full -mr-12 -mt-12"></div>
+<div class="relative z-10">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-xs font-bold text-orange-600 uppercase tracking-wider mb-1">Limited Time</p>
+<h3 class="text-xl font-black text-gray-900 mb-1">Flat ₹100 OFF</h3>
+<p class="text-sm text-gray-700 mb-3">On orders above ₹299</p>
+<span class="inline-block px-3 py-1.5 bg-white rounded-lg text-xs font-bold text-orange-600 border-2 border-orange-300 shadow-sm">USE CODE: FIRST100</span>
+</div>
+<div class="text-4xl">🎉</div>
+</div>
+</div>
+</div>
+
+<!-- Offer 2 -->
+<div class="group bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-5 border-2 border-green-200 hover:border-green-300 hover:shadow-xl transition-all cursor-pointer relative overflow-hidden" onclick="window.location.href='menu.html'">
+<div class="absolute top-0 right-0 w-24 h-24 bg-green-200/30 rounded-full -mr-12 -mt-12"></div>
+<div class="relative z-10">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-xs font-bold text-green-600 uppercase tracking-wider mb-1">Free Delivery</p>
+<h3 class="text-xl font-black text-gray-900 mb-1">Zero Delivery Fee</h3>
+<p class="text-sm text-gray-700 mb-3">On orders above ₹199</p>
+<span class="inline-block px-3 py-1.5 bg-white rounded-lg text-xs font-bold text-green-600 border-2 border-green-300 shadow-sm">AUTO APPLIED</span>
+</div>
+<div class="text-4xl">🚚</div>
+</div>
+</div>
+</div>
+
+<!-- Offer 3 -->
+<div class="group bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-5 border-2 border-blue-200 hover:border-blue-300 hover:shadow-xl transition-all cursor-pointer relative overflow-hidden" onclick="window.location.href='menu.html'">
+<div class="absolute top-0 right-0 w-24 h-24 bg-blue-200/30 rounded-full -mr-12 -mt-12"></div>
+<div class="relative z-10">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-xs font-bold text-blue-600 uppercase tracking-wider mb-1">Special Deal</p>
+<h3 class="text-xl font-black text-gray-900 mb-1">20% Cashback</h3>
+<p class="text-sm text-gray-700 mb-3">Up to ₹150 on first order</p>
+<span class="inline-block px-3 py-1.5 bg-white rounded-lg text-xs font-bold text-blue-600 border-2 border-blue-300 shadow-sm">USE CODE: WELCOME20</span>
+</div>
+<div class="text-4xl">💰</div>
+</div>
+</div>
+</div>
+
+<!-- Offer 4 - NEW -->
+<div class="group bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-5 border-2 border-purple-200 hover:border-purple-300 hover:shadow-xl transition-all cursor-pointer relative overflow-hidden" onclick="window.location.href='menu.html'">
+<div class="absolute top-0 right-0 w-24 h-24 bg-purple-200/30 rounded-full -mr-12 -mt-12"></div>
+<div class="relative z-10">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-xs font-bold text-purple-600 uppercase tracking-wider mb-1">Weekend Special</p>
+<h3 class="text-xl font-black text-gray-900 mb-1">Buy 1 Get 1</h3>
+<p class="text-sm text-gray-700 mb-3">On selected items</p>
+<span class="inline-block px-3 py-1.5 bg-white rounded-lg text-xs font-bold text-purple-600 border-2 border-purple-300 shadow-sm">USE CODE: BOGO</span>
+</div>
+<div class="text-4xl">🎁</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Popular Right Now Section -->
+<section class="relative py-12 md:py-14 bg-white">
+<div class="max-w-[1400px] mx-auto px-6 md:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+<div class="max-w-2xl">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 bg-orange-50 rounded-full mb-4">
+<span class="material-symbols-outlined text-orange-600 text-sm">local_fire_department</span>
+<span class="text-orange-600 text-xs font-bold uppercase tracking-wider">Trending Now</span>
+<span class="text-gray-400 mx-1">•</span>
+<span class="material-symbols-outlined text-orange-600 text-sm">schedule</span>
+<span class="text-orange-600 text-xs font-bold uppercase tracking-wider popular-time-badge">Most Ordered</span>
+</div>
+<h2 class="text-3xl md:text-4xl font-black tracking-tight mb-3 text-gray-900 leading-tight popular-section-title">
+Popular Right Now
+</h2>
+<p class="text-gray-600 text-base leading-relaxed popular-section-subtitle">
+Most ordered dishes at this time
+</p>
+</div>
+<div class="flex items-center gap-3">
+<button onclick="window.location.href='menu.html'" class="px-6 py-2.5 bg-primary text-white rounded-xl text-sm font-bold hover:bg-primary/90 transition-all shadow-md hover:shadow-lg">
+View Full Menu
+</button>
+</div>
+</div>
+
+<!-- Popular Items Grid -->
+<div id="popularItemsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Cards will be dynamically loaded -->
+</div>
+</div>
+</section>
+</main>
+
+
+<!-- Premium Professional Footer -->
+<footer class="bg-gradient-to-b from-[#1a1a1a] to-[#0f0f0f] text-gray-300 pt-28 pb-12 mt-24 border-t border-white/5">
+<div class="max-w-[1400px] mx-auto px-6 md:px-8">
+<!-- Main Footer Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-16 lg:gap-20 mb-24">
+
+<!-- Brand Column - Larger -->
+<div class="lg:col-span-4">
+<div class="mb-6">
+<h3 class="text-white text-3xl font-black tracking-tight mb-2">FOODIE DELIGHT</h3>
+<div class="h-1 w-16 bg-gradient-to-r from-primary to-gold rounded-full"></div>
+</div>
+<p class="text-gray-400 leading-relaxed text-base mb-8 max-w-sm">
+Authentic Madurai flavors delivered to your doorstep. Experience the true taste of Tamil Nadu's culinary heritage since 2020.
+</p>
+<div class="flex gap-4">
+<a href="#" class="size-11 rounded-xl bg-white/5 hover:bg-primary/20 border border-white/10 hover:border-primary/30 flex items-center justify-center transition-all duration-300 group">
+<svg class="size-5 fill-current text-gray-400 group-hover:text-primary transition-colors" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+</a>
+<a href="#" class="size-11 rounded-xl bg-white/5 hover:bg-primary/20 border border-white/10 hover:border-primary/30 flex items-center justify-center transition-all duration-300 group">
+<svg class="size-5 fill-current text-gray-400 group-hover:text-primary transition-colors" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+</a>
+<a href="#" class="size-11 rounded-xl bg-white/5 hover:bg-primary/20 border border-white/10 hover:border-primary/30 flex items-center justify-center transition-all duration-300 group">
+<svg class="size-5 fill-current text-gray-400 group-hover:text-primary transition-colors" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+</a>
+</div>
+</div>
+
+<!-- Company Links -->
+<div class="lg:col-span-2">
+<h4 class="text-white font-bold text-sm uppercase tracking-widest mb-6 relative inline-block">
+Company
+<span class="absolute -bottom-2 left-0 w-8 h-0.5 bg-primary"></span>
+</h4>
+<ul class="space-y-3.5">
+<li><a class="text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-200 text-sm inline-block" href="menu.html">Menu</a></li>
+<li><a class="text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-200 text-sm inline-block" href="about.html">About Us</a></li>
+<li><a class="text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-200 text-sm inline-block" href="#">Careers</a></li>
+<li><a class="text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-200 text-sm inline-block" href="#">Blog</a></li>
+<li><a class="text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-200 text-sm inline-block" href="admin.html">Partner With Us</a></li>
+</ul>
+</div>
+
+<!-- Support Links -->
+<div class="lg:col-span-2">
+<h4 class="text-white font-bold text-sm uppercase tracking-widest mb-6 relative inline-block">
+Support
+<span class="absolute -bottom-2 left-0 w-8 h-0.5 bg-primary"></span>
+</h4>
+<ul class="space-y-3.5">
+<li><a class="text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-200 text-sm inline-block" href="#">Help Center</a></li>
+<li><a class="text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-200 text-sm inline-block" href="orders.html">My Orders</a></li>
+<li><a class="text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-200 text-sm inline-block" href="#">Privacy Policy</a></li>
+<li><a class="text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-200 text-sm inline-block" href="#">Terms of Service</a></li>
+<li><a class="text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-200 text-sm inline-block" href="#">FAQs</a></li>
+</ul>
+</div>
+
+<!-- Contact Info -->
+<div class="lg:col-span-4">
+<h4 class="text-white font-bold text-sm uppercase tracking-widest mb-6 relative inline-block">
+Contact Us
+<span class="absolute -bottom-2 left-0 w-8 h-0.5 bg-primary"></span>
+</h4>
+<div class="space-y-5">
+<div class="flex items-start gap-3 group">
+<div class="size-10 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-xl">location_on</span>
+</div>
+<div class="text-sm">
+<p class="text-white font-semibold mb-1">Head Office</p>
+<p class="text-gray-400 leading-relaxed">11, Melakkal Main Road, Kochadai<br>Madurai, Tamil Nadu - 625 016</p>
+</div>
+</div>
+<div class="flex items-start gap-3 group">
+<div class="size-10 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-xl">mail</span>
+</div>
+<div class="text-sm">
+<p class="text-white font-semibold mb-1">Email</p>
+<a href="mailto:orders@foodiedelight.com" class="text-gray-400 hover:text-primary transition-colors block">orders@foodiedelight.com</a>
+<a href="mailto:support@foodiedelight.com" class="text-gray-400 hover:text-primary transition-colors block">support@foodiedelight.com</a>
+</div>
+</div>
+<div class="flex items-start gap-3 group">
+<div class="size-10 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-xl">call</span>
+</div>
+<div class="text-sm">
+<p class="text-white font-semibold mb-1">Phone</p>
+<a href="tel:+914522345678" class="text-gray-400 hover:text-primary transition-colors">+91 452 234 5678</a>
+<p class="text-gray-500 text-xs mt-1">Available 24/7</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Newsletter Section -->
+<div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-white/10 p-10 mb-16">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="relative z-10 max-w-3xl">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-primary text-3xl">mail</span>
+<h3 class="text-white text-2xl font-bold">Stay Updated with Exclusive Offers</h3>
+</div>
+<p class="text-gray-400 text-sm mb-6 max-w-xl">Subscribe to our newsletter and get the latest updates, special discounts, and delicious deals delivered straight to your inbox.</p>
+<div class="flex flex-col sm:flex-row gap-3 max-w-xl">
+<input type="email" placeholder="Enter your email address" class="flex-1 px-6 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-gray-500 focus:outline-none focus:border-primary/50 focus:bg-white/10 transition-all" />
+<button class="px-8 py-4 bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 text-white font-semibold rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5">
+Subscribe Now
+</button>
+</div>
+</div>
+</div>
+
+<!-- Bottom Bar -->
+<div class="border-t border-white/5 pt-8">
+<div class="flex flex-col md:flex-row items-center justify-between gap-4">
+<p class="text-sm text-gray-500">© 2026 Foodie Delight. All rights reserved. Crafted with passion in Madurai.</p>
+<div class="flex items-center gap-8 text-sm">
+<a href="#" class="text-gray-500 hover:text-white transition-colors">Privacy Policy</a>
+<a href="#" class="text-gray-500 hover:text-white transition-colors">Terms of Service</a>
+<a href="#" class="text-gray-500 hover:text-white transition-colors">Sitemap</a>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Scroll to Top Button -->
+<button 
+onclick="window.scrollTo({top: 0, behavior: 'smooth'})" 
+class="fixed bottom-8 right-8 size-14 rounded-full bg-gradient-to-br from-primary to-primary/80 text-white flex items-center justify-center hover:scale-110 transition-all shadow-2xl shadow-primary/20 z-50 group border border-white/10">
+<span class="material-symbols-outlined group-hover:-translate-y-1 transition-transform">arrow_upward</span>
+</button>
+</footer>
+
+</div>
+<script src="js/config.js"></script>
+<script src="js/cart-shared.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

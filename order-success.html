@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed - Foodie Delight</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=swap" rel="stylesheet">
+  <!-- jsPDF for PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    @keyframes checkmark {
+      0% { stroke-dashoffset: 100; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes scaleIn {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .checkmark-circle {
+      animation: scaleIn 0.5s ease-out;
+    }
+    .checkmark-path {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: checkmark 0.5s ease-out 0.3s forwards;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-gray-50 min-h-screen">
+  
+  <!-- Navigation -->
+  <nav class="bg-white shadow-md">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <a href="index.html" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+          <span class="text-primary text-xl sm:text-2xl font-black uppercase tracking-tight">Foodie Delight</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="max-w-2xl mx-auto px-4 py-16">
+    
+    <div class="bg-white rounded-2xl shadow-xl p-10 sm:p-14 text-center">
+      
+      <!-- Success Icon -->
+      <div class="mb-8 flex justify-center">
+        <svg class="w-24 h-24" viewBox="0 0 100 100">
+          <circle class="checkmark-circle" cx="50" cy="50" r="45" fill="#10b981" opacity="0.1"/>
+          <circle class="checkmark-circle" cx="50" cy="50" r="40" fill="none" stroke="#10b981" stroke-width="3"/>
+          <path class="checkmark-path" d="M30 50 L45 65 L70 35" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-black text-gray-900 mb-4">Order Confirmed!</h1>
+      <p class="text-gray-600 text-lg mb-8">Thank you for your order. Your delicious food is being prepared.</p>
+
+      <!-- Order Details -->
+      <div class="bg-gray-50 rounded-xl p-8 mb-10 text-left">
+        <div class="flex items-center justify-between mb-4 pb-4 border-b">
+          <span class="text-gray-600 font-semibold">Order ID</span>
+          <span id="orderId" class="text-primary font-bold text-lg">#---</span>
+        </div>
+        <div class="flex items-center justify-between mb-4 pb-4 border-b">
+          <span class="text-gray-600 font-semibold">Status</span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 bg-green-100 text-green-700 rounded-lg font-bold text-sm">
+            <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+            Order Confirmed
+          </span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-gray-600 font-semibold">Estimated Delivery</span>
+          <span class="text-gray-900 font-bold">30-45 minutes</span>
+        </div>
+      </div>
+
+      <!-- Order Items -->
+      <div id="orderItemsContainer" class="mb-8"></div>
+
+      <!-- Download Bill Button -->
+      <div id="downloadBillSection" class="hidden mb-8">
+        <button onclick="downloadBillPDF()" class="w-full px-6 py-4 bg-gradient-to-r from-primary to-red-900 text-white rounded-lg font-bold hover:shadow-lg transition-all flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined">download</span>
+          Download Bill as PDF
+        </button>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="index.html" class="flex-1 px-6 py-3 bg-primary text-white rounded-lg font-bold hover:bg-primary/90 transition-colors">
+          Back to Home
+        </a>
+        <a href="menu.html" class="flex-1 px-6 py-3 border-2 border-primary text-primary rounded-lg font-bold hover:bg-primary/5 transition-colors">
+          Order More
+        </a>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="mt-8 pt-8 border-t">
+        <p class="text-gray-600 text-sm mb-2">Need help with your order?</p>
+        <a href="tel:+914522345678" class="text-primary font-bold hover:underline">
+          Call us: +91 452 234 5678
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/config.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#800000'
+          }
+        }
+      }
+    }
+
+    const API_URL = `${API_BASE_URL}/api`;
+    let currentOrder = null;
+    let currentItems = [];
+    let currentOrderId = null;
+
+    // Get order ID from URL
+    function getOrderId() {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get('orderId');
+    }
+
+    // Load order details
+    async function loadOrderDetails() {
+      const orderId = getOrderId();
+      currentOrderId = orderId;
+      
+      console.log('Loading order details for order ID:', orderId);
+      
+      if (!orderId || orderId === 'unknown') {
+        console.error('No valid order ID found');
+        // Don't redirect, just show a message
+        document.getElementById('orderId').textContent = '#' + Math.floor(Math.random() * 10000);
+        return;
+      }
+
+      document.getElementById('orderId').textContent = `#${orderId}`;
+
+      try {
+        console.log('Fetching from:', `${API_URL}/orders/${orderId}`);
+        
+        const response = await fetch(`${API_URL}/orders/${orderId}`, {
+          credentials: 'include'
+        });
+
+        console.log('Response status:', response.status);
+
+        if (response.ok) {
+          const data = await response.json();
+          console.log('Order data received:', data);
+          
+          if (data.success && data.order && data.items) {
+            currentOrder = data.order;
+            currentItems = data.items;
+            console.log('Setting current order and items:', currentOrder, currentItems);
+            displayOrderItems(data);
+            // Show download button
+            document.getElementById('downloadBillSection').classList.remove('hidden');
+            console.log('Download button shown');
+          } else {
+            console.error('Invalid data structure:', data);
+          }
+        } else {
+          console.error('Failed to fetch order:', response.status, response.statusText);
+          const errorData = await response.json();
+          console.error('Error details:', errorData);
+        }
+      } catch (error) {
+        console.error('Error loading order details:', error);
+      }
+    }
+
+    // Display order items
+    function displayOrderItems(data) {
+      console.log('displayOrderItems called with:', data);
+      
+      const container = document.getElementById('orderItemsContainer');
+      if (!container) {
+        console.error('orderItemsContainer not found!');
+        return;
+      }
+      
+      if (!data.items || data.items.length === 0) {
+        console.error('No items in order data');
+        container.innerHTML = '<p class="text-gray-500 text-center py-4">No items found</p>';
+        return;
+      }
+
+      const order = data.order;
+      const items = data.items;
+
+      console.log('Displaying', items.length, 'items');
+
+      const subtotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const discount = order.discount_amount || 0;
+      const gst = (subtotal - discount) * 0.05;
+      const deliveryFee = subtotal >= 199 ? 0 : 30;
+
+      console.log('Calculations:', { subtotal, discount, gst, deliveryFee, total: order.total_amount });
+
+      container.innerHTML = `
+        <div class="bg-gray-50 rounded-xl p-6 text-left">
+          <h3 class="font-bold text-gray-900 mb-4 text-lg">Order Summary</h3>
+          <div class="space-y-2 mb-4 pb-4 border-b">
+            ${items.map(item => `
+              <div class="flex justify-between items-center py-2">
+                <div class="flex-1">
+                  <span class="font-semibold text-gray-900">${item.item_name}</span>
+                  <span class="text-gray-600 text-sm ml-2">x${item.quantity}</span>
+                </div>
+                <span class="font-bold text-gray-900">₹${(item.price * item.quantity).toFixed(0)}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between text-gray-700">
+              <span>Subtotal</span>
+              <span>₹${subtotal.toFixed(0)}</span>
+            </div>
+            ${discount > 0 ? `
+              <div class="flex justify-between text-green-600">
+                <span>Discount ${order.coupon_code ? `(${order.coupon_code})` : ''}</span>
+                <span>-₹${discount.toFixed(0)}</span>
+              </div>
+            ` : ''}
+            <div class="flex justify-between text-gray-700">
+              <span>GST (5%)</span>
+              <span>₹${gst.toFixed(0)}</span>
+            </div>
+            <div class="flex justify-between text-gray-700">
+              <span>Delivery Fee</span>
+              <span>${deliveryFee === 0 ? 'FREE' : '₹' + deliveryFee}</span>
+            </div>
+            <div class="flex justify-between text-xl font-bold text-gray-900 pt-3 border-t">
+              <span>Total Paid</span>
+              <span class="text-primary">₹${order.total_amount.toFixed(0)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      console.log('Order items displayed successfully');
+    }
+
+    // Download Bill as PDF
+    function downloadBillPDF() {
+      if (!currentOrder || !currentItems || currentItems.length === 0) {
+        alert('Order details not available');
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      // Set font
+      doc.setFont('helvetica');
+
+      // Header - Restaurant Name
+      doc.setFontSize(24);
+      doc.setTextColor(128, 0, 0); // Maroon color
+      doc.text('FOODIE DELIGHT', 105, 20, { align: 'center' });
+
+      // Subheader
+      doc.setFontSize(10);
+      doc.setTextColor(100, 100, 100);
+      doc.text('Authentic Madurai Flavors', 105, 27, { align: 'center' });
+      doc.text('Phone: +91 452 234 5678', 105, 32, { align: 'center' });
+
+      // Line separator
+      doc.setDrawColor(200, 200, 200);
+      doc.line(20, 38, 190, 38);
+
+      // Bill Title
+      doc.setFontSize(16);
+      doc.setTextColor(0, 0, 0);
+      doc.text('TAX INVOICE', 105, 48, { align: 'center' });
+
+      // Order Details
+      doc.setFontSize(10);
+      doc.setTextColor(60, 60, 60);
+      
+      const orderDate = new Date(currentOrder.created_at);
+      const formattedDate = orderDate.toLocaleDateString('en-IN', { 
+        day: '2-digit', 
+        month: 'short', 
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      doc.text(`Order ID: #${currentOrderId}`, 20, 58);
+      doc.text(`Date: ${formattedDate}`, 20, 64);
+      doc.text(`Payment: ${currentOrder.payment_method || 'Cash on Delivery'}`, 20, 70);
+      doc.text(`Status: ${currentOrder.status}`, 20, 76);
+
+      // Delivery Address
+      if (currentOrder.delivery_address) {
+        doc.text('Delivery Address:', 20, 86);
+        doc.setFontSize(9);
+        const addressLines = doc.splitTextToSize(currentOrder.delivery_address, 170);
+        doc.text(addressLines, 20, 92);
+      }
+
+      // Items Table Header
+      let yPos = 110;
+      doc.setFillColor(128, 0, 0); // Maroon
+      doc.rect(20, yPos, 170, 8, 'F');
+      
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(10);
+      doc.setFont('helvetica', 'bold');
+      doc.text('Item', 25, yPos + 5);
+      doc.text('Qty', 130, yPos + 5);
+      doc.text('Price', 150, yPos + 5);
+      doc.text('Total', 175, yPos + 5);
+
+      // Items
+      yPos += 12;
+      doc.setTextColor(0, 0, 0);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+
+      currentItems.forEach(item => {
+        if (yPos > 270) {
+          doc.addPage();
+          yPos = 20;
+        }
+
+        const itemName = item.item_name.length > 40 ? item.item_name.substring(0, 37) + '...' : item.item_name;
+        doc.text(itemName, 25, yPos);
+        doc.text(item.quantity.toString(), 135, yPos, { align: 'right' });
+        doc.text(`₹${item.price.toFixed(0)}`, 160, yPos, { align: 'right' });
+        doc.text(`₹${(item.price * item.quantity).toFixed(0)}`, 185, yPos, { align: 'right' });
+        yPos += 6;
+      });
+
+      // Line separator
+      yPos += 4;
+      doc.setDrawColor(200, 200, 200);
+      doc.line(20, yPos, 190, yPos);
+
+      // Calculations
+      const subtotal = currentItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const discount = currentOrder.discount_amount || 0;
+      const gst = (subtotal - discount) * 0.05;
+      const deliveryFee = subtotal >= 199 ? 0 : 30;
+      const total = currentOrder.total_amount;
+
+      yPos += 8;
+      doc.setFontSize(10);
+
+      // Subtotal
+      doc.text('Subtotal:', 130, yPos);
+      doc.text(`₹${subtotal.toFixed(0)}`, 185, yPos, { align: 'right' });
+      yPos += 6;
+
+      // Discount
+      if (discount > 0) {
+        doc.setTextColor(0, 128, 0); // Green
+        doc.text(`Discount ${currentOrder.coupon_code ? `(${currentOrder.coupon_code})` : ''}:`, 130, yPos);
+        doc.text(`-₹${discount.toFixed(0)}`, 185, yPos, { align: 'right' });
+        doc.setTextColor(0, 0, 0);
+        yPos += 6;
+      }
+
+      // GST
+      doc.text('GST (5%):', 130, yPos);
+      doc.text(`₹${gst.toFixed(0)}`, 185, yPos, { align: 'right' });
+      yPos += 6;
+
+      // Delivery Fee
+      doc.text('Delivery Fee:', 130, yPos);
+      doc.text(deliveryFee === 0 ? 'FREE' : `₹${deliveryFee}`, 185, yPos, { align: 'right' });
+      yPos += 8;
+
+      // Total
+      doc.setDrawColor(128, 0, 0);
+      doc.setLineWidth(0.5);
+      doc.line(130, yPos - 2, 190, yPos - 2);
+      
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(12);
+      doc.setTextColor(128, 0, 0);
+      doc.text('TOTAL PAID:', 130, yPos + 4);
+      doc.text(`₹${total.toFixed(0)}`, 185, yPos + 4, { align: 'right' });
+
+      // Footer
+      yPos += 20;
+      doc.setFontSize(8);
+      doc.setTextColor(100, 100, 100);
+      doc.setFont('helvetica', 'normal');
+      doc.text('Thank you for ordering from Foodie Delight!', 105, yPos, { align: 'center' });
+      doc.text('For any queries, call us at +91 452 234 5678', 105, yPos + 5, { align: 'center' });
+
+      // Save PDF
+      doc.save(`Foodie-Delight-Bill-${currentOrderId}.pdf`);
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      loadOrderDetails();
+    });
+  </script>
+</body>
+</html>

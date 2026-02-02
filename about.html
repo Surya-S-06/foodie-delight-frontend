@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - Foodie Delight</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#fafafa;color:#2d2d2d;line-height:1.7;overflow-x:hidden}
+nav{position:fixed;top:0;width:100%;background:rgba(255,255,255,0.98);backdrop-filter:blur(10px);box-shadow:0 1px 3px rgba(0,0,0,0.06);z-index:1000;transition:all 0.3s}
+.nav-container{max-width:1400px;margin:0 auto;padding:18px 40px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:700;color:#800000;text-decoration:none;letter-spacing:-0.3px}
+.nav-links{display:flex;gap:35px;align-items:center}
+.nav-links a{color:#4a4a4a;text-decoration:none;font-weight:500;font-size:15px;transition:color 0.3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:#800000;transition:width 0.3s}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links a:hover,.nav-links a.active{color:#800000}
+.btn-order{background:#800000;color:#fff;padding:11px 28px;border-radius:25px;text-decoration:none;font-weight:600;font-size:14px;transition:all 0.3s;box-shadow:0 2px 8px rgba(128,0,0,0.2)}
+.btn-order:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(128,0,0,0.3);background:#6b0000}
+.hero{background:linear-gradient(135deg,#8b0000 0%,#6b0000 100%);color:#fff;padding:130px 40px 90px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.02)"/></svg>');opacity:0.5}
+.hero-content{position:relative;z-index:2;max-width:900px;margin:0 auto}
+.hero h1{font-size:clamp(40px,5.5vw,62px);font-weight:700;margin-bottom:24px;line-height:1.2;letter-spacing:-0.5px}
+.hero p{font-size:clamp(16px,1.8vw,19px);opacity:0.92;max-width:700px;margin:0 auto 40px;line-height:1.7;font-weight:400}
+.hero-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-hero{padding:15px 38px;border-radius:30px;text-decoration:none;font-weight:600;font-size:15px;transition:all 0.3s;display:inline-block}
+.btn-primary{background:#fff;color:#800000;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.15)}
+.btn-secondary{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.5)}
+.btn-secondary:hover{background:rgba(255,255,255,0.12);border-color:#fff}
+.stats{background:#fafafa;padding:0 40px;margin-top:-50px;position:relative;z-index:10}
+.stats-container{max-width:1200px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,0.08);padding:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:35px}
+.stat-item{text-align:center}
+.stat-number{font-size:48px;font-weight:700;color:#800000;margin-bottom:8px;line-height:1}
+.stat-label{font-size:14px;color:#6b6b6b;font-weight:500;text-transform:uppercase;letter-spacing:0.8px}
+.section{padding:70px 40px}
+.container{max-width:1400px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:50px}
+.section-tag{display:inline-block;background:#fff5f5;color:#800000;padding:7px 18px;border-radius:20px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.section-title{font-size:clamp(34px,4.5vw,48px);font-weight:700;margin-bottom:16px;color:#2d2d2d;line-height:1.25;letter-spacing:-0.5px}
+.section-desc{font-size:17px;color:#6b6b6b;max-width:650px;margin:0 auto;line-height:1.7;font-weight:400}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.story-content h2{font-size:clamp(30px,3.8vw,42px);font-weight:700;margin-bottom:28px;line-height:1.3;color:#2d2d2d;letter-spacing:-0.3px}
+.story-content p{font-size:16px;color:#5a5a5a;margin-bottom:20px;line-height:1.8;font-weight:400}
+.story-highlight{background:#fff5f5;border-left:4px solid #800000;padding:22px;border-radius:8px;margin-top:30px}
+.story-highlight p{margin:0;font-weight:500;color:#800000;font-size:15px}
+.story-image{border-radius:20px;overflow:hidden;height:500px;position:relative;box-shadow:0 15px 50px rgba(0,0,0,0.12)}
+.story-image img{width:100%;height:100%;object-fit:cover}
+.story-image-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.85),transparent);padding:40px;color:#fff}
+.story-image-overlay h3{font-size:72px;font-weight:700;margin-bottom:8px;line-height:1}
+.story-image-overlay p{font-size:18px;opacity:0.95;font-weight:400}
+.values-section{background:#fff;position:relative}
+.values-section::before{content:'';position:absolute;top:0;left:0;width:100%;height:200px;background:linear-gradient(to bottom,#fafafa,#fff);z-index:0}
+.values-section .container{position:relative;z-index:1}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.value-card{background:#fafafa;border-radius:16px;padding:36px;transition:all 0.3s;border:1px solid #f0f0f0;position:relative;overflow:hidden}
+.value-card::after{content:'';position:absolute;top:0;right:0;width:80px;height:80px;background:linear-gradient(135deg,rgba(128,0,0,0.05),transparent);border-radius:0 16px 0 100%}
+.value-card:hover{transform:translateY(-5px);box-shadow:0 12px 35px rgba(0,0,0,0.08);border-color:#800000;background:#fff}
+.value-icon{width:64px;height:64px;background:#800000;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:22px;box-shadow:0 4px 12px rgba(128,0,0,0.15);position:relative;z-index:1}
+.value-card h3{font-size:20px;font-weight:600;margin-bottom:12px;color:#2d2d2d;position:relative;z-index:1}
+.value-card p{font-size:15px;color:#6b6b6b;line-height:1.7;font-weight:400;position:relative;z-index:1}
+.features-section{background:#fafafa}
+.features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.feature-box{display:flex;gap:22px;background:#fff;padding:32px;border-radius:14px;transition:all 0.3s;border:1px solid #f0f0f0}
+.feature-box:hover{border-color:#800000;transform:translateX(5px);box-shadow:0 8px 25px rgba(0,0,0,0.06)}
+.feature-icon-wrap{width:52px;height:52px;background:#800000;color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.feature-text h3{font-size:18px;font-weight:600;margin-bottom:10px;color:#2d2d2d}
+.feature-text p{font-size:14px;color:#6b6b6b;line-height:1.6;font-weight:400}
+.team-section{background:#fff}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.team-member{background:#fafafa;border-radius:16px;padding:32px;text-align:center;transition:all 0.3s;border:1px solid #f0f0f0}
+.team-member:hover{transform:translateY(-8px);box-shadow:0 12px 35px rgba(0,0,0,0.08);border-color:#800000;background:#fff}
+.team-avatar{width:100px;height:100px;background:#e0e0e0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;color:#fff;margin:0 auto 18px;box-shadow:0 6px 18px rgba(0,0,0,0.15);overflow:hidden}
+.team-avatar img{width:100%;height:100%;object-fit:cover}
+.team-member h3{font-size:19px;font-weight:600;margin-bottom:6px;color:#2d2d2d}
+.team-role{color:#800000;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:14px}
+.team-member p{font-size:14px;color:#6b6b6b;line-height:1.6;font-weight:400}
+.testimonials-section{background:#fafafa}
+.testimonials-slider{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.testimonial{background:#fff;border-radius:16px;padding:32px;border:1px solid #f0f0f0;transition:all 0.3s;position:relative}
+.testimonial::before{content:'"';position:absolute;top:20px;left:20px;font-size:80px;color:rgba(128,0,0,0.08);font-family:Georgia,serif;line-height:1}
+.testimonial:hover{border-color:#800000;box-shadow:0 10px 30px rgba(0,0,0,0.08);transform:translateY(-3px)}
+.stars{color:#fbbf24;font-size:20px;margin-bottom:16px;letter-spacing:2px;position:relative;z-index:1}
+.testimonial-text{font-size:15px;color:#5a5a5a;line-height:1.7;margin-bottom:22px;font-style:italic;font-weight:400;position:relative;z-index:1}
+.testimonial-author{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.author-img{width:46px;height:46px;background:#800000;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px}
+.author-name{font-weight:600;font-size:15px;color:#2d2d2d;margin-bottom:2px}
+.author-location{font-size:13px;color:#999;font-weight:400}
+.cta-section{background:linear-gradient(135deg,#8b0000,#6b0000);color:#fff;padding:80px 40px;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.02)"/></svg>');opacity:0.5}
+.cta-content{position:relative;z-index:2;max-width:800px;margin:0 auto}
+.cta-content h2{font-size:clamp(34px,4.5vw,52px);font-weight:700;margin-bottom:20px;line-height:1.25;letter-spacing:-0.5px}
+.cta-content p{font-size:18px;opacity:0.92;margin-bottom:40px;font-weight:400}
+footer{background:#1a1a1a;color:#fff;padding:60px 40px 30px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:50px;margin-bottom:50px}
+.footer-col h3{font-size:18px;font-weight:600;margin-bottom:22px;color:#fff}
+.footer-col p{color:#999;font-size:14px;line-height:1.7;margin-bottom:18px;font-weight:400}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:12px}
+.footer-col a{color:#999;text-decoration:none;font-size:14px;transition:color 0.3s;font-weight:400}
+.footer-col a:hover{color:#800000}
+.footer-bottom{border-top:1px solid #333;padding-top:30px;text-align:center;color:#666;font-size:14px;font-weight:400}
+@media (max-width:1024px){
+.story-grid{grid-template-columns:1fr;gap:50px}
+.values-grid{grid-template-columns:repeat(2,1fr)}
+.team-grid{grid-template-columns:repeat(2,1fr)}
+.features-grid{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+.nav-links{display:none}
+.stats-container{grid-template-columns:repeat(2,1fr);padding:35px 25px}
+.values-grid,.testimonials-slider,.team-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="nav-container">
+<a href="index.html" class="logo">Foodie Delight</a>
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="menu.html">Menu</a>
+<a href="about.html" class="active">About</a>
+<a href="auth.html">Login</a>
+</div>
+<a href="menu.html" class="btn-order">Order Now</a>
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-content">
+<h1>Authentic Madurai Flavors, Crafted with Passion</h1>
+<p>Since 2020, Foodie Delight has been serving authentic Madurai cuisine from our kitchen to your table. Every dish is prepared fresh by our experienced chefs using traditional recipes and the finest ingredients.</p>
+<div class="hero-buttons">
+<a href="menu.html" class="btn-hero btn-primary">Explore Our Menu</a>
+<a href="tel:+914522345678" class="btn-hero btn-secondary">Contact Us</a>
+</div>
+</div>
+</section>
+
+<section class="stats">
+<div class="stats-container">
+<div class="stat-item">
+<div class="stat-number">6+</div>
+<div class="stat-label">Years of Experience</div>
+</div>
+<div class="stat-item">
+<div class="stat-number">10K+</div>
+<div class="stat-label">Meals Served</div>
+</div>
+<div class="stat-item">
+<div class="stat-number">4.6★</div>
+<div class="stat-label">Average Rating</div>
+</div>
+<div class="stat-item">
+<div class="stat-number">15+</div>
+<div class="stat-label">Areas We Serve</div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="container">
+<div class="story-grid">
+<div class="story-content">
+<h2>Our Story: A Family Passion for Authentic Madurai Cuisine</h2>
+<p>Foodie Delight was founded in 2020 by a family of food enthusiasts who wanted to share the authentic flavors of Madurai with everyone. What began as a small kitchen operation has grown into one of Madurai's most loved restaurants.</p>
+<p>Our chefs bring decades of experience in traditional South Indian cooking. Every recipe is carefully crafted to preserve the authentic taste of Madurai's culinary heritage. From our signature Kothu Parotta to our aromatic Filter Coffee, each dish tells a story.</p>
+<p>Today, we serve over 10,000 satisfied customers across 15+ areas in Madurai, offering dine-in, takeaway, and home delivery services. Our commitment to quality, freshness, and authentic taste remains unchanged.</p>
+<div class="story-highlight">
+<p><strong>Our mission:</strong> To celebrate and preserve Madurai's rich culinary heritage by serving authentic, freshly prepared meals that bring joy to every table.</p>
+</div>
+</div>
+<div class="story-image">
+<img src="images/food/idiyappam.jpg" alt="Authentic South Indian Cuisine" onerror="this.src='https://images.unsplash.com/photo-1630383249896-424e482df921?w=800&h=600&fit=crop'">
+<div class="story-image-overlay">
+<h3>2020</h3>
+<p>Established • Six years of serving Madurai with authentic flavors and traditional recipes</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section values-section">
+<div class="container">
+<div class="section-header">
+<span class="section-tag">Our Values</span>
+<h2 class="section-title">What Drives Us Every Day</h2>
+<p class="section-desc">The core principles that guide every dish we prepare and every meal we serve</p>
+</div>
+<div class="values-grid">
+<div class="value-card">
+<div class="value-icon">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+<path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/>
+</svg>
+</div>
+<h3>Fresh Ingredients</h3>
+<p>We source the freshest ingredients daily from local markets. Every dish is prepared fresh to order, ensuring maximum flavor and nutritional value.</p>
+</div>
+<div class="value-card">
+<div class="value-icon">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+<path d="M7 2v11h3v9l7-12h-4l4-8z"/>
+</svg>
+</div>
+<h3>Traditional Cooking</h3>
+<p>Our chefs follow time-tested traditional cooking methods passed down through generations, preserving the authentic taste of Madurai cuisine.</p>
+</div>
+<div class="value-card">
+<div class="value-icon">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+</svg>
+</div>
+<h3>Hygiene First</h3>
+<p>We maintain the highest standards of kitchen hygiene and food safety. Our kitchen is regularly inspected and certified for cleanliness.</p>
+</div>
+<div class="value-card">
+<div class="value-icon">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+</svg>
+</div>
+<h3>Customer Satisfaction</h3>
+<p>Your happiness is our priority. We take pride in every dish that leaves our kitchen and stand behind the quality of our food.</p>
+</div>
+<div class="value-card">
+<div class="value-icon">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+<path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+</svg>
+</div>
+<h3>Consistent Taste</h3>
+<p>We follow standardized recipes and cooking processes to ensure every dish tastes exactly the same, every single time you order.</p>
+</div>
+<div class="value-card">
+<div class="value-icon">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+<path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+</svg>
+</div>
+<h3>Safe Delivery</h3>
+<p>Contactless delivery, tamper-proof packaging, and strict hygiene protocols ensure your food reaches you safely and fresh.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="section features-section">
+<div class="container">
+<div class="section-header">
+<span class="section-tag">Why Choose Us</span>
+<h2 class="section-title">What Makes Us Different</h2>
+<p class="section-desc">Experience the Foodie Delight difference with every meal</p>
+</div>
+<div class="features-grid">
+<div class="feature-box">
+<div class="feature-icon-wrap">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+</svg>
+</div>
+<div class="feature-text">
+<h3>Freshly Cooked Per Order</h3>
+<p>Every dish is prepared fresh when you order. We don't believe in pre-cooked or reheated food. Your meal is made just for you.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-wrap">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+<path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/>
+</svg>
+</div>
+<div class="feature-text">
+<h3>In-House Quality Control</h3>
+<p>From ingredient selection to final plating, every step is monitored by our experienced team to ensure consistent quality.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-wrap">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+<path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>
+</svg>
+</div>
+<div class="feature-text">
+<h3>100% Satisfaction Guarantee</h3>
+<p>Not happy with your meal? We'll make it right immediately. Your satisfaction is our commitment and our reputation.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-wrap">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+<path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
+</svg>
+</div>
+<div class="feature-text">
+<h3>Fair & Transparent Pricing</h3>
+<p>Competitive pricing with no hidden charges. Plus exclusive deals, combo offers, and loyalty rewards on every order.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-wrap">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+<path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1zM19 12h2c0-4.97-4.03-9-9-9v2c3.87 0 7 3.13 7 7zm-4 0h2c0-2.76-2.24-5-5-5v2c1.66 0 3 1.34 3 3z"/>
+</svg>
+</div>
+<div class="feature-text">
+<h3>24/7 Customer Support</h3>
+<p>Our dedicated support team is available round the clock via phone, email, and chat to assist you anytime.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-wrap">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+<path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+</svg>
+</div>
+<div class="feature-text">
+<h3>Hygiene & Safety First</h3>
+<p>Our kitchen follows strict hygiene protocols with regular inspections. Contactless delivery and tamper-proof packaging for your safety.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section testimonials-section">
+<div class="container">
+<div class="section-header">
+<span class="section-tag">Testimonials</span>
+<h2 class="section-title">What Our Customers Say</h2>
+<p class="section-desc">Real reviews from real people who love our food</p>
+</div>
+<div class="testimonials-slider">
+<div class="testimonial">
+<div class="stars">★★★★★</div>
+<p class="testimonial-text">"I've been ordering from Foodie Delight for over a year now, and they never disappoint! The Kothu Parotta is absolutely delicious, and everything always arrives hot and fresh. Best restaurant in Madurai!"</p>
+<div class="testimonial-author">
+<div class="author-img">MK</div>
+<div>
+<div class="author-name">Muthu Kumar</div>
+<div class="author-location">Anna Nagar</div>
+</div>
+</div>
+</div>
+<div class="testimonial">
+<div class="stars">★★★★★</div>
+<p class="testimonial-text">"As a working professional, Foodie Delight has been a lifesaver. Their breakfast menu is amazing, and the delivery is always on time. The authentic taste reminds me of home-cooked meals!"</p>
+<div class="testimonial-author">
+<div class="author-img">DL</div>
+<div>
+<div class="author-name">Divya Lakshmi</div>
+<div class="author-location">KK Nagar</div>
+</div>
+</div>
+</div>
+<div class="testimonial">
+<div class="stars">★★★★★</div>
+<p class="testimonial-text">"The quality and taste are consistently excellent. I've tried almost everything on their menu, and every dish is prepared perfectly. The Filter Coffee is the best in town. Highly recommended!"</p>
+<div class="testimonial-author">
+<div class="author-img">VS</div>
+<div>
+<div class="author-name">Vijay Sethupathi</div>
+<div class="author-location">Bypass Road</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="cta-section">
+<div class="cta-content">
+<h2>Ready to Experience Authentic Madurai Flavors?</h2>
+<p>Join 10,000+ satisfied customers who trust Foodie Delight for authentic, freshly prepared Madurai cuisine. Order now and taste the difference that comes from our kitchen!</p>
+<a href="menu.html" class="btn-hero btn-primary">Order Now</a>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-col">
+<h3>Foodie Delight</h3>
+<p>Madurai's premier restaurant, serving authentic local flavors from our kitchen to your table since 2020.</p>
+<p>📍 Madurai, Tamil Nadu<br>📞 +91 452 234 5678<br>✉️ hello@foodiedelight.com</p>
+</div>
+<div class="footer-col">
+<h3>Quick Links</h3>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="menu.html">Menu</a></li>
+<li><a href="about.html">About Us</a></li>
+<li><a href="auth.html">Login</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h3>Support</h3>
+<ul>
+<li><a href="#">Help Center</a></li>
+<li><a href="#">Privacy Policy</a></li>
+<li><a href="#">Terms of Service</a></li>
+<li><a href="#">Contact Us</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h3>Follow Us</h3>
+<ul>
+<li><a href="#">Facebook</a></li>
+<li><a href="#">Instagram</a></li>
+<li><a href="#">Twitter</a></li>
+<li><a href="#">YouTube</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 Foodie Delight. All rights reserved. Made with ❤️ in Madurai.</p>
+</div>
+</div>
+</footer>
+
+</body>
+</html>

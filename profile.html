@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - Foodie Delight</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+  
+  <!-- Navigation -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <a href="index.html" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+          <span class="text-primary text-xl sm:text-2xl font-black uppercase tracking-tight">Foodie Delight</span>
+        </a>
+        
+        <div class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="text-gray-700 hover:text-primary transition-colors font-medium">Home</a>
+          <a href="menu.html" class="text-gray-700 hover:text-primary transition-colors font-medium">Menu</a>
+          <a href="profile.html" class="text-primary font-bold">My Profile</a>
+        </div>
+        
+        <a href="menu.html" class="px-6 py-3 bg-primary text-white rounded-lg font-bold hover:bg-primary/90 transition-colors">
+          Order Now
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="max-w-4xl mx-auto px-4 py-8 sm:py-12">
+    
+    <h1 class="text-2xl sm:text-3xl font-black text-gray-900 mb-8">My Profile</h1>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Profile Card -->
+      <div class="lg:col-span-2">
+        <div class="bg-white rounded-xl shadow-md p-6 sm:p-8">
+          <div class="flex items-center gap-6 mb-8 pb-8 border-b">
+            <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-4xl text-primary">person</span>
+            </div>
+            <div>
+              <h2 id="userName" class="text-2xl font-bold text-gray-900 mb-1">Loading...</h2>
+              <p class="text-gray-600">Foodie Delight Member</p>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
+              <div class="px-4 py-3 bg-gray-50 rounded-lg text-gray-900" id="profileName">Loading...</div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+              <div class="px-4 py-3 bg-gray-50 rounded-lg text-gray-900" id="profileEmail">Loading...</div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Phone Number</label>
+              <div class="px-4 py-3 bg-gray-50 rounded-lg text-gray-900" id="profilePhone">Loading...</div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Member Since</label>
+              <div class="px-4 py-3 bg-gray-50 rounded-lg text-gray-900" id="profileJoined">Loading...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="lg:col-span-1 space-y-6">
+        <div class="bg-white rounded-xl shadow-md p-6">
+          <h3 class="text-lg font-bold text-gray-900 mb-4">Quick Actions</h3>
+          <div class="space-y-3">
+            <a href="orders.html" class="flex items-center gap-3 px-4 py-3 bg-primary/5 hover:bg-primary/10 rounded-lg transition-colors">
+              <span class="material-symbols-outlined text-primary">receipt_long</span>
+              <span class="font-semibold text-gray-900">My Orders</span>
+            </a>
+            <a href="menu.html" class="flex items-center gap-3 px-4 py-3 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors">
+              <span class="material-symbols-outlined text-gray-700">restaurant_menu</span>
+              <span class="font-semibold text-gray-900">Browse Menu</span>
+            </a>
+            <button onclick="handleLogout()" class="w-full flex items-center gap-3 px-4 py-3 bg-red-50 hover:bg-red-100 rounded-lg transition-colors">
+              <span class="material-symbols-outlined text-red-600">logout</span>
+              <span class="font-semibold text-red-600">Logout</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-primary/10 to-primary/5 rounded-xl p-6 border border-primary/20">
+          <h4 class="font-bold text-gray-900 mb-2">Need Help?</h4>
+          <p class="text-sm text-gray-600 mb-4">Contact our support team</p>
+          <a href="tel:+914522345678" class="text-primary font-bold hover:underline">
+            +91 452 234 5678
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#800000'
+          }
+        }
+      }
+    }
+
+    const API_URL = `${API_BASE_URL}/api`;
+
+    // Load user profile
+    async function loadUserProfile() {
+      try {
+        const response = await fetch(`${API_URL}/auth/status`, {
+          credentials: 'include'
+        });
+        const data = await response.json();
+
+        if (data.authenticated && data.user) {
+          const user = data.user;
+          
+          document.getElementById('userName').textContent = user.name || 'User';
+          document.getElementById('profileName').textContent = user.name || 'Not provided';
+          document.getElementById('profileEmail').textContent = user.email || 'Not provided';
+          document.getElementById('profilePhone').textContent = user.phone || 'Not provided';
+          
+          if (user.created_at) {
+            const joinDate = new Date(user.created_at);
+            document.getElementById('profileJoined').textContent = joinDate.toLocaleDateString('en-IN', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric'
+            });
+          } else {
+            document.getElementById('profileJoined').textContent = 'Not available';
+          }
+        } else {
+          // Not authenticated, redirect to login
+          window.location.href = 'auth.html';
+        }
+      } catch (error) {
+        console.error('Error loading profile:', error);
+        window.location.href = 'auth.html';
+      }
+    }
+
+    // Handle logout
+    async function handleLogout() {
+      try {
+        const response = await fetch(`${API_URL}/auth/logout`, {
+          method: 'POST',
+          credentials: 'include'
+        });
+
+        if (response.ok) {
+          // Clear local storage
+          localStorage.removeItem('cart');
+          // Redirect to home
+          window.location.href = 'index.html';
+        }
+      } catch (error) {
+        console.error('Logout error:', error);
+        // Force redirect anyway
+        localStorage.removeItem('cart');
+        window.location.href = 'index.html';
+      }
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      loadUserProfile();
+    });
+  </script>
+</body>
+</html>

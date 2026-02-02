@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu - Foodie Delight | Authentic Madurai Cuisine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=swap" rel="stylesheet">
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-out;
+    }
+    .skeleton {
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+      animation: loading 1.5s infinite;
+    }
+    @keyframes loading {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  
+  <!-- Navigation -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+          <span class="text-primary text-xl sm:text-2xl font-black uppercase tracking-tight">Foodie Delight</span>
+        </a>
+        
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="text-gray-700 hover:text-primary transition-colors font-medium">Home</a>
+          <a href="menu.html" class="text-primary font-bold">Menu</a>
+          <a href="#" onclick="showCart(); return false;" class="text-gray-700 hover:text-primary transition-colors font-medium">Cart</a>
+          
+          <!-- Auth Section -->
+          <div id="authSection" class="flex">
+            <a id="signInBtn" href="auth.html" class="text-gray-700 hover:text-primary transition-colors font-medium">Login</a>
+            <div id="profileDropdown" class="hidden relative">
+              <button onclick="toggleProfileMenu()" class="flex items-center gap-2 text-gray-700 hover:text-primary transition-colors font-medium">
+                <span class="material-symbols-outlined">person</span>
+                <span id="userName">Profile</span>
+                <span class="material-symbols-outlined text-sm">expand_more</span>
+              </button>
+              <div id="profileMenu" class="hidden absolute right-0 top-full mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-200 py-2 z-50">
+                <div class="px-4 py-3 border-b border-gray-100">
+                  <p class="font-bold text-gray-900" id="profileName">User</p>
+                  <p class="text-xs text-gray-500" id="profileEmail">email@example.com</p>
+                </div>
+                <a href="profile.html" class="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 transition-colors text-gray-700">
+                  <span class="material-symbols-outlined text-xl">account_circle</span>
+                  <span class="text-sm font-medium">My Profile</span>
+                </a>
+                <a href="orders.html" class="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 transition-colors text-gray-700">
+                  <span class="material-symbols-outlined text-xl">receipt_long</span>
+                  <span class="text-sm font-medium">My Orders</span>
+                </a>
+                <button onclick="handleLogout()" class="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 transition-colors text-red-600 border-t border-gray-100 mt-1">
+                  <span class="material-symbols-outlined text-xl">logout</span>
+                  <span class="text-sm font-medium">Logout</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Cart Button -->
+        <a href="cart.html" class="relative p-2 hover:bg-gray-100 rounded-full transition-colors">
+          <span class="material-symbols-outlined text-2xl sm:text-3xl text-gray-700">shopping_cart</span>
+          <span id="cartCount" class="absolute -top-1 -right-1 bg-primary text-white rounded-full w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center text-xs font-bold hidden">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    
+    <!-- Header -->
+    <div class="mb-8 sm:mb-10">
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-gray-900 mb-2">Foodie Delight Menu</h1>
+      <p class="text-gray-600 text-sm sm:text-base" id="currentTimeSlot">Authentic Madurai flavors, delivered fresh to your door</p>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="mb-8 sm:mb-10 overflow-x-auto pb-2">
+      <div class="flex gap-3 sm:gap-4 min-w-max sm:min-w-0">
+        <button onclick="filterByCategory('all')" 
+          class="category-btn px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold text-sm sm:text-base transition-all whitespace-nowrap"
+          data-category="all">
+          All Items
+        </button>
+        <button onclick="filterByCategory('breakfast')" 
+          class="category-btn px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold text-sm sm:text-base transition-all whitespace-nowrap"
+          data-category="breakfast">
+          🌅 Breakfast
+        </button>
+        <button onclick="filterByCategory('lunch')" 
+          class="category-btn px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold text-sm sm:text-base transition-all whitespace-nowrap"
+          data-category="lunch">
+          🍛 Lunch
+        </button>
+        <button onclick="filterByCategory('evening')" 
+          class="category-btn px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold text-sm sm:text-base transition-all whitespace-nowrap"
+          data-category="evening">
+          ☕ Evening
+        </button>
+        <button onclick="filterByCategory('dinner')" 
+          class="category-btn px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold text-sm sm:text-base transition-all whitespace-nowrap"
+          data-category="dinner">
+          🌙 Dinner
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="hidden">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-white rounded-xl overflow-hidden shadow-md">
+          <div class="skeleton h-48 sm:h-56"></div>
+          <div class="p-4">
+            <div class="skeleton h-6 w-3/4 mb-2 rounded"></div>
+            <div class="skeleton h-4 w-1/2 mb-4 rounded"></div>
+            <div class="skeleton h-10 w-full rounded"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Food Items Container -->
+    <div id="foodItemsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-12 sm:py-16">
+      <span class="material-symbols-outlined text-6xl sm:text-8xl text-gray-300 mb-4">restaurant</span>
+      <h3 class="text-xl sm:text-2xl font-bold text-gray-700 mb-2">No items available</h3>
+      <p class="text-gray-500 text-sm sm:text-base">Try selecting a different category</p>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl sm:rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col">
+      <!-- Cart Header -->
+      <div class="p-4 sm:p-6 border-b flex justify-between items-center">
+        <h2 class="text-xl sm:text-2xl font-bold">Your Cart</h2>
+        <button onclick="closeCart()" class="text-gray-500 hover:text-gray-700 p-2">
+          <span class="material-symbols-outlined text-2xl sm:text-3xl">close</span>
+        </button>
+      </div>
+      
+      <!-- Cart Items -->
+      <div id="cartItems" class="flex-1 overflow-y-auto p-4 sm:p-6"></div>
+      
+      <!-- Coupon Section -->
+      <div class="border-t p-4 sm:p-6 bg-gray-50">
+        <div class="mb-4">
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Have a coupon code?</label>
+          <div class="flex gap-2">
+            <input type="text" id="couponInput" placeholder="Enter code" 
+              class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:outline-none">
+            <button onclick="applyCouponFromInput()" 
+              class="px-6 py-2 bg-primary text-white rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+              Apply
+            </button>
+          </div>
+          <div id="appliedCouponDisplay" class="hidden mt-2 p-3 bg-green-50 border border-green-200 rounded-lg flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-green-600">check_circle</span>
+              <span class="text-sm font-semibold text-green-700" id="appliedCouponText"></span>
+            </div>
+            <button onclick="removeCoupon()" class="text-red-600 hover:text-red-700 text-sm font-semibold">
+              Remove
+            </button>
+          </div>
+        </div>
+        
+        <!-- Cart Summary -->
+        <div class="space-y-2 mb-4">
+          <div class="flex justify-between text-gray-700">
+            <span>Subtotal:</span>
+            <span id="cartSubtotal">₹0</span>
+          </div>
+          <div class="flex justify-between text-green-600">
+            <span>Discount:</span>
+            <span id="cartDiscount">₹0</span>
+          </div>
+          <div class="flex justify-between text-gray-700">
+            <span>Delivery Fee:</span>
+            <span id="cartDelivery">₹40</span>
+          </div>
+          <div class="border-t pt-2 flex justify-between text-lg sm:text-xl font-bold">
+            <span>Total:</span>
+            <span id="cartTotal" class="text-primary">₹0</span>
+          </div>
+        </div>
+        
+        <button onclick="proceedToCheckout()" 
+          class="w-full bg-primary hover:bg-primary/90 text-white py-3 sm:py-4 rounded-lg font-bold text-base sm:text-lg transition-colors">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl sm:rounded-2xl w-full max-w-md p-6 sm:p-8">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-xl sm:text-2xl font-bold">Login Required</h2>
+        <button onclick="closeAuthModal()" class="text-gray-500 hover:text-gray-700">
+          <span class="material-symbols-outlined text-2xl">close</span>
+        </button>
+      </div>
+      <p class="text-gray-600 mb-6">Please login or create an account to place your order.</p>
+      <div class="space-y-3">
+        <button onclick="showLoginForm()" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+          Login
+        </button>
+        <button onclick="showSignupForm()" class="w-full border-2 border-primary text-primary py-3 rounded-lg font-semibold hover:bg-primary/5 transition-colors">
+          Create Account
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#800000',
+            gold: '#D4AF37'
+          }
+        }
+      }
+    }
+  </script>
+  <script src="js/config.js"></script>
+  <script src="js/cart-shared.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
