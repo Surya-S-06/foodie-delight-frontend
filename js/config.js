@@ -3,7 +3,7 @@
 // Example: 'https://your-backend.railway.app' or 'https://api.yourdomain.com'
 const API_BASE_URL = window.location.hostname === 'localhost' 
   ? 'http://localhost:3000'  // Development
-  : 'https://your-backend-url.com';  // Production - REPLACE THIS!
+  : 'https://foodie-delight-backend-production.up.railway.app';  // Railway backend
 
 // Fetch wrapper with credentials for authenticated requests
 async function apiFetch(endpoint, options = {}) {
